@@ -66,3 +66,20 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Visual Studio build output
+Release.win32/
+Debug.win32/
+*.exp
+*.iobj
+*.ipdb
+*.tlog
+*.recipe
+*.sdf
+*.suo
+*.user
+.vs/
+ipch/
+
+# cocos2d-x generated
+proj.win32/res/*.aps
