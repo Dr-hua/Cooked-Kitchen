@@ -1,0 +1,336 @@
+{
+  "recipes": [
+    {
+      "id": "salad",
+      "name": "蔬菜沙拉",
+      "score": 120,
+      "order_seconds": 40,
+      "requirements": [
+        {
+          "ingredient": "tomato",
+          "state": "chopped",
+          "count": 1
+        },
+        {
+          "ingredient": "lettuce",
+          "state": "chopped",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "steak",
+      "name": "香煎肉排",
+      "score": 80,
+      "order_seconds": 32,
+      "requirements": [
+        {
+          "ingredient": "meat",
+          "state": "cooked",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "cheese_bread",
+      "name": "芝士面包",
+      "score": 150,
+      "order_seconds": 45,
+      "requirements": [
+        {
+          "ingredient": "bread",
+          "state": "chopped",
+          "count": 1
+        },
+        {
+          "ingredient": "cheese",
+          "state": "cooked",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "soup",
+      "name": "番茄肉汤",
+      "score": 160,
+      "order_seconds": 45,
+      "requirements": [
+        {
+          "ingredient": "tomato",
+          "state": "chopped",
+          "count": 1
+        },
+        {
+          "ingredient": "meat",
+          "state": "cooked",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "toast",
+      "name": "芝士番茄吐司",
+      "score": 210,
+      "order_seconds": 52,
+      "requirements": [
+        {
+          "ingredient": "bread",
+          "state": "chopped",
+          "count": 1
+        },
+        {
+          "ingredient": "tomato",
+          "state": "chopped",
+          "count": 1
+        },
+        {
+          "ingredient": "cheese",
+          "state": "cooked",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": "level_1",
+      "name": "第一关 · 街角小店",
+      "width": 13,
+      "height": 8,
+      "duration": 180,
+      "target_score": 300,
+      "start_x": 5,
+      "start_y": 4,
+      "tiles": [
+        "#############",
+        "#...........#",
+        "#...........#",
+        "#...........#",
+        "#...........#",
+        "#...........#",
+        "#...........#",
+        "#############"
+      ],
+      "stations": [
+        {
+          "type": "trash",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "type": "crate",
+          "x": 2,
+          "y": 1,
+          "ingredient": "lettuce"
+        },
+        {
+          "type": "crate",
+          "x": 3,
+          "y": 1,
+          "ingredient": "tomato"
+        },
+        {
+          "type": "crate",
+          "x": 4,
+          "y": 1,
+          "ingredient": "meat"
+        },
+        {
+          "type": "crate",
+          "x": 5,
+          "y": 1,
+          "ingredient": "bread"
+        },
+        {
+          "type": "crate",
+          "x": 6,
+          "y": 1,
+          "ingredient": "cheese"
+        },
+        {
+          "type": "cutting_board",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "type": "cutting_board",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "type": "stove",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "type": "plate",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "type": "serving",
+          "x": 11,
+          "y": 1
+        }
+      ],
+      "orders": [
+        {
+          "recipe": "steak",
+          "delay": 0
+        },
+        {
+          "recipe": "salad",
+          "delay": 8
+        },
+        {
+          "recipe": "steak",
+          "delay": 24
+        },
+        {
+          "recipe": "salad",
+          "delay": 40
+        },
+        {
+          "recipe": "steak",
+          "delay": 62
+        },
+        {
+          "recipe": "salad",
+          "delay": 80
+        },
+        {
+          "recipe": "steak",
+          "delay": 100
+        }
+      ],
+      "orders_continuous": true,
+      "orders_interval": 8.0,
+      "orders_concurrency": 3,
+      "order_pool": [
+        "steak",
+        "salad",
+        "cheese_bread"
+      ]
+    },
+    {
+      "id": "level_2",
+      "name": "第二关 · 十字厨房",
+      "width": 13,
+      "height": 8,
+      "duration": 210,
+      "target_score": 480,
+      "start_x": 6,
+      "start_y": 6,
+      "tiles": [
+        "#############",
+        "#...........#",
+        "#...........#",
+        "#....###....#",
+        "#...........#",
+        "#...........#",
+        "#...........#",
+        "#############"
+      ],
+      "stations": [
+        {
+          "type": "crate",
+          "x": 1,
+          "y": 1,
+          "ingredient": "tomato"
+        },
+        {
+          "type": "crate",
+          "x": 1,
+          "y": 2,
+          "ingredient": "bread"
+        },
+        {
+          "type": "crate",
+          "x": 1,
+          "y": 3,
+          "ingredient": "cheese"
+        },
+        {
+          "type": "crate",
+          "x": 1,
+          "y": 4,
+          "ingredient": "meat"
+        },
+        {
+          "type": "cutting_board",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "type": "stove",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "type": "plate",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "type": "serving",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "type": "trash",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "type": "crate",
+          "x": 2,
+          "y": 2,
+          "ingredient": "lettuce"
+        }
+      ],
+      "orders": [
+        {
+          "recipe": "cheese_bread",
+          "delay": 0
+        },
+        {
+          "recipe": "soup",
+          "delay": 10
+        },
+        {
+          "recipe": "toast",
+          "delay": 28
+        },
+        {
+          "recipe": "cheese_bread",
+          "delay": 48
+        },
+        {
+          "recipe": "soup",
+          "delay": 66
+        },
+        {
+          "recipe": "toast",
+          "delay": 88
+        },
+        {
+          "recipe": "cheese_bread",
+          "delay": 108
+        },
+        {
+          "recipe": "soup",
+          "delay": 126
+        }
+      ],
+      "orders_continuous": true,
+      "orders_interval": 7.0,
+      "orders_concurrency": 4,
+      "order_pool": [
+        "cheese_bread",
+        "soup",
+        "toast",
+        "steak"
+      ]
+    }
+  ]
+}
