@@ -60,11 +60,11 @@ class Station {
 
  protected:
   // 把角色手上的物品放到工位，成功返回 true。
-  // 角色可能两手各拿一件，这里按 Accepts 自动挑合适的那件；
+  // 角色单持，手上那件被 Accepts 接受就放上去；
   // 没有可接受的物品时返回 false，不做任何改动。
   bool TakeFromCharacter(Character& character);
   // 把工位上的物品交到角色手上，成功返回 true。
-  // 角色两手都满时返回 false。
+  // 角色手上已经拿着东西时返回 false。
   bool GiveToCharacter(Character& character);
   // 角色手里有没有本工位能收下的东西。
   bool CharacterHasAccepted(const Character& character) const;

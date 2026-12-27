@@ -167,6 +167,10 @@ MSBuild ..\..\cocos2d-x-3.17.2\cocos\2d\libcocos2d.vcxproj \
 
 ## 配色
 
-- 菜单页 / 关卡选择页：米白底 `Color4F(1.0f, 0.976f, 0.949f, 1.0f)`，主文字 `Color4B(52, 38, 28, 255)`
-- 结算页：同款米白底，卡片 `Color4F(1.0f, 1.0f, 1.0f, 1.0f)` + 描边 `Color4F(0.867f, 0.827f, 0.776f, 1.0f)`
-- 强调色：`Color4B(214, 148, 26, 255)`（按钮文字）
+整套颜色定义在 `Classes/art.cpp` 的 `art::Theme` 里（暖棕做底、奶油做面、琥珀做强调，绿色只留给进度正常）：
+
+- 菜单 / 选关 / 结算页：底色为 `Resources/art/menu_bg.png` 厨房实拍贴图，上盖一层暖白薄纱 `Color4F(1.0f, 0.972f, 0.925f, 0.34f)`；设 `CK_VEIL=0~1` 可临时调薄纱浓度。没有贴图时退回纯色底 `Color4F(0.914f, 0.875f, 0.808f, 1.0f)`，可用 `CK_BG=#RRGGBB` 临时换色
+- 游戏内底色：`art::AddBackdrop` 用 `kBackdropTop` `#1C140F` → `kBackdropBottom` `#342419` 的 32 条带渐变
+- 卡片与文字：奶油面 `kCream` `Color4F(0.965, 0.925, 0.845)`、卡片 `kCreamCard` `Color4F(0.992, 0.975, 0.930)`、深棕文字 `kInk` `Color4F(0.290, 0.200, 0.130)`、次要文字 `kInkSoft` `Color4F(0.560, 0.450, 0.340)`
+- 强调色：琥珀 `kAmber` `Color4F(0.960, 0.690, 0.250)`，压暗 `kAmberDeep` `Color4F(0.850, 0.560, 0.160)`
+- 配色主题的历次调整见 [docs/主题与投影.md](docs/主题与投影.md)

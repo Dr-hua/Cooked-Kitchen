@@ -285,8 +285,8 @@ bool PlateStation::Interact(Character& character, StationHost& host) {
   }
 
   if (!character.empty_handed()) {
-    // 手上拿着的东西里挑一件能上盘的。成品菜不能放回装盘台，
-    // 但另一只手如果拿着原料，仍应该能放进去。
+    // 手里拿着东西时只放食材。成品菜不能放回装盘台，
+    // 手上有原料才允许放进去。
     int source_hand = -1;
     for (int hand = 0; hand < character.held_count(); ++hand) {
       const Item* item = character.held(hand);
@@ -319,7 +319,7 @@ bool PlateStation::Interact(Character& character, StationHost& host) {
     return true;
   }
 
-  // 两手都空：从盘上取。成品整盘拿走，原料一次取一个，
+  // 空手：从盘上取。成品整盘拿走，原料一次取一个，
   // 这样玩家堆错配料时还能一样一样拿回来，不会把整盘卡死。
   if (contents_.empty()) {
     host.ShowMessage("装盘台是空的");

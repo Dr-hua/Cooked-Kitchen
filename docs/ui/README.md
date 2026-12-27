@@ -36,12 +36,13 @@ CK_LEVEL=0 CK_SCRIPT="<600 个 x>" CK_SHOT=<abs.png> CK_SHOT_FRAME=4496 ./HelloC
 
 ## B/（历史对照截图，2026-12-15 上午）
 
-`B-menu.png` `B-select.png` `B-game.png` `B-result.png` `B-play.png`
+`B/B-menu.png` `B/B-select.png` `B/B-game.png` `B/B-result.png` `B/B-play.png`（`B/` 与 `cream/`、`_tmp/` 同被 .gitignore 排除，只存在于本地工作目录）
 用于与旧版逐页对比。该版包含实拍背景、工位金色呼吸高亮、灶台进度条贴台面、手绘感叹号警示、厨师背面贴图、移动插值。
 
 ## 其他
 
-`0-*.png` `01-*.png` `02-*.png` `03-*.png` `03b-*.png` `04-*.png` 是更早版本的截图，`_crop_q*.png` 是四角裁切排查用，`cream/` 是已废弃的奶油主题配色截图。
+`0-*.png` `01-*.png` `02-*.png` `03-*.png` `03b-*.png` `04-*.png` 是更早版本的截图，`_crop_q*.png` 是四角裁切排查用。
+`cream/` 是已废弃的奶油主题（`CK_THEME=cream`）配色截图，`_tmp/` 是三栏对照图，二者均不在仓库内。
 
 ## 复现截图
 

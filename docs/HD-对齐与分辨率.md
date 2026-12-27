@@ -2,6 +2,8 @@
 
 日期：2026-12-08
 
+> 历史记录。部分数值后来改过，现行做法见文末「四、产物」后的说明；以 `Classes/AppDelegate.cpp`、`Classes/GameScene.cpp` 为准。
+
 ## 一、砖缝对齐（`Classes/GameScene.cpp`）
 
 **改前**：墙面砖层循环以每一格自己的 `bottom` 为起点算层号与竖缝起点，
@@ -55,3 +57,11 @@ cd proj.win32 && MSBuild.exe HelloCpp.sln -p:Configuration=Release -p:Platform=W
 - `hd_v1.png` — 分辨率提升前（对照）
 - `deliver_hd.png` — 缩略图 + 墙面放大对照
 - `cmp_text.png` — 字纹理前后对比
+
+以上几张图留在本地工程根目录做调试对照，根目录 `*.png` 被 `.gitignore` 排除，不在仓库里。
+
+## 五、现行参数（与上文不同之处）
+
+- `MaxWindowSize()`（`Classes/AppDelegate.cpp:70-92`）按工作区留 48/96 后取最大 16:9，**上限 2560x1600 比例即 2560 宽**（原文写的 1920 上限已改）。
+- `contentScaleFactor`（`Classes/AppDelegate.cpp:182-183`）为 `std::min(4.0f, std::max(3.0f, win_scale * 1.5f))`，下限 3.0、上限 4.0（原文 `[1.0, 2.0]` 已改）。
+- `GLContextAttrs`（`Classes/AppDelegate.cpp:111`）为 `{8, 8, 8, 8, 24, 8, 4}`，MSAA 4 不变。

@@ -16,7 +16,7 @@
 - **用户（seq 2835）**：改，界面再调一下，可以参考同类游戏的 UI 结构和交互方式
 - **用户（seq 7016）**：……bread、cheese 两个 crate 加进去，还有砧板，验证好，然后再全面检查有没有 bug？……
 - **AI 工作**：重排 HUD 三行、调整地砖与台面高度、图标缩小、去掉朝向三角、工位整排左移；给第一关补面包/芝士料箱与砧板；全面回归自测。
-- **对应文件/模块**：`Classes/GameScene.cpp`（`DrawStation`、`DrawHUD`、`TileToScreen`）、`Classes/art.cpp`、`Resources/res/kitchen.json`。
+- **对应文件/模块**：`Classes/GameScene.cpp`（`DrawStation`、`DrawTiles`、`BuildHud`、`RefreshHud`）、`Classes/art.cpp`、`Resources/res/kitchen.json`。
 
 ## 3. WASD 移动弹出输入法候选框的修复
 
@@ -33,8 +33,8 @@
 ## 5. 开局前工位拖动摆位
 
 - **用户（seq 9219）**：开始游戏前能不能提供给玩家改变食材和各种东西的位置？就是可调的那种，比如拖动肉到面包奶酪中间，面包自动往左移动到原来肉的位置
-- **AI 回复（seq 9241 摘要）**：可做，按格子对齐的插入重排，不写回 `kitchen.json`，只在内存副本生效；只允许同排重排，跨排拒绝。落点：`Classes/core/level_data.h` 增加可变副本 / `ApplyLayout`，`Classes/core/game_world.cpp:36` 的 `MakeStation(spec)` 不用改，`Classes/GameScene.cpp` 新增 `SetupLayoutEdit()` 触屏/鼠标事件与 `TileToScreen(x, y)`。
-- **对应文件/模块**：`Classes/GameScene.cpp`（`SetupLayoutEdit`、`TileToScreen`）、`Classes/core/level_data.h`、`Classes/core/game_world.cpp`、`Classes/LayoutEditLayer.cpp`。
+- **AI 回复（seq 9241 摘要）**：可做，按格子对齐的插入重排，不写回 `kitchen.json`，只在内存副本生效；只允许同排重排，跨排拒绝。落点：`Classes/core/game_world.h:78` 的 `ReorderStationRow(int y, int from_index, int to_index)`（实现在 `Classes/core/game_world.cpp:293`），`Classes/GameScene.cpp:2104` 的 `SetupMouseInput()` 注册鼠标事件，`OnMouseDown`/`OnMouseMove`/`OnMouseUp` 负责拖拽与落点判定。
+- **对应文件/模块**：`Classes/GameScene.cpp`（`SetupMouseInput`、`OnMouseDown`、`OnMouseMove`、`OnMouseUp`、`DrawDragOverlay`）、`Classes/core/game_world.h`/`.cpp`。
 
 ## 6. 界面贴图与表现升级
 
