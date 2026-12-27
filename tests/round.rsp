@@ -1,0 +1,14 @@
+/nologo /DNOMINMAX /utf-8 /EHsc /std:c++17 /W3 /MD /O2
+full_round_test.cpp
+../Classes/core/character.cpp
+../Classes/core/game_types.cpp
+../Classes/core/game_world.cpp
+../Classes/core/item.cpp
+../Classes/core/level_data.cpp
+../Classes/core/level_loader.cpp
+../Classes/core/order.cpp
+../Classes/core/recipe.cpp
+../Classes/core/station.cpp
+/I../Classes /I../../cocos2d-x-3.17.2/external
+/Fe:full_round_test.exe
+/Fo:obj/
