@@ -1,0 +1,109 @@
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Linker files
+*.ilk
+
+# Debugger Files
+*.pdb
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+*.so.*
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Build directories
+[Bb]uild/
+[Bb]uild-*/
+cmake-build-*/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+install_manifest.txt
+compile_commands.json
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*.swp
+
+# vcpkg
+vcpkg_installed/
+
+# debug information files
+*.dwo
+
+# test output & cache
+Testing/
+.cache/
+
+# Visual Studio build output
+Release.win32/
+Debug.win32/
+*.exp
+*.iobj
+*.ipdb
+*.tlog
+*.recipe
+*.sdf
+*.suo
+*.user
+.vs/
+ipch/
+
+# cocos2d-x generated
+proj.win32/res/*.aps
+
+# 交付包与历史归档
+/out/
+/_archive/
+# 根目录调试截图
+/*.png
+# UI 对比/临时截图
+docs/ui/B/
+docs/ui/_tmp/
+docs/ui/cream/
+# 配置备份
+*.bak
+
+# ==== 课程交付补充（2026-12-27） ====
+# 课程要求可执行程序连同运行资源提交：Release.win32 下只放行 exe/dll/资源清单，中间产物仍排除
+!proj.win32/Release.win32/
+proj.win32/Release.win32/*
+!proj.win32/Release.win32/HelloCpp.exe
+!proj.win32/Release.win32/*.dll
+!proj.win32/Release.win32/Resources/
+# 根目录调试截图
+/*.png
+# 构建/测试临时
+tests/obj/
